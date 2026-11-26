@@ -19,9 +19,11 @@ use App\Models\MgrSwapRequest;
 use App\Models\MpesaTransaction;
 use App\Models\User;
 use App\Notifications\Channels\LogTextGateway;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -39,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Dates never change underneath you: ->addDays() returns a new date instead of editing the original.
+        Date::use(CarbonImmutable::class);
+
         // Journal entries remember what produced them, by a short stable name.
         Relation::morphMap([
             'contribution' => Contribution::class,

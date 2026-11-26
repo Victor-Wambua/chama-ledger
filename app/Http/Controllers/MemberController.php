@@ -108,7 +108,7 @@ class MemberController extends Controller
                 $canonical = Phone::normalise((string) $value);
                 if ($canonical === null) {
                     $fail('Enter a Kenyan mobile number, like 0700 000 001.');
-                } elseif (Member::query()->where('chama_id', $chama->id)->where('phone', $canonical)->where('id', '!=', $member?->id ?? 0)->exists()) {
+                } elseif (Member::query()->where('chama_id', $chama->id)->where('phone', $canonical)->where('id', '!=', $member->id ?? 0)->exists()) {
                     $fail('Another member already uses this number. M-Pesa matching needs numbers to be unique.');
                 }
             }],
@@ -120,7 +120,7 @@ class MemberController extends Controller
 
         $role = Role::from($data['role']);
         if ($role !== Role::Member) {
-            $holder = Member::query()->where('chama_id', $chama->id)->where('role', $role->value)->where('active', true)->where('id', '!=', $member?->id ?? 0)->first();
+            $holder = Member::query()->where('chama_id', $chama->id)->where('role', $role->value)->where('active', true)->where('id', '!=', $member->id ?? 0)->first();
             if ($holder !== null) {
                 throw ValidationException::withMessages(['role' => "{$holder->name} is already the {$role->label()}. Change their role first."]);
             }
@@ -131,6 +131,7 @@ class MemberController extends Controller
     }
 
     /** Create or update the member's sign-in when an email and password are given. */
+    /** @param array<string, mixed> $data */
     private function syncLogin(Member $member, array $data): void
     {
         if (empty($data['email']) || empty($data['password'])) {
@@ -138,7 +139,7 @@ class MemberController extends Controller
         }
 
         $user = $member->user_id ? User::query()->find($member->user_id) : null;
-        $taken = User::query()->where('email', $data['email'])->where('id', '!=', $user?->id ?? 0)->exists();
+        $taken = User::query()->where('email', $data['email'])->where('id', '!=', $user->id ?? 0)->exists();
         if ($taken) {
             throw ValidationException::withMessages(['email' => 'That email already has an account.']);
         }

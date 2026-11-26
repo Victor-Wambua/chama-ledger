@@ -192,10 +192,10 @@
 
     /* Compliance heat-grid. State is carried by glyph and pattern, not by colour alone. */
     .grid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .heat { border-collapse: separate; border-spacing: 3px; font-size: 0.78rem; }
+    .heat { border-collapse: separate; border-spacing: 3px; font-size: 0.78rem; width: 100%; }
     .heat th { font-weight: 600; color: var(--muted); padding: 2px 0; text-align: center; min-width: 30px; }
     .heat th.who, .heat td.who { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; padding-right: 10px; white-space: nowrap; min-width: 130px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
-    .heat td.cell { width: 30px; height: 30px; text-align: center; border-radius: 7px; font-weight: 800; font-size: 0.8rem; }
+    .heat td.cell { min-width: 30px; height: 30px; text-align: center; border-radius: 7px; font-weight: 800; font-size: 0.8rem; }
     .cell-paid { background: var(--ok-soft); color: var(--ok); }
     .cell-late { background: var(--warn-soft); color: var(--warn); }
     .cell-partial { background: repeating-linear-gradient(135deg, var(--warn-soft), var(--warn-soft) 4px, var(--surface) 4px, var(--surface) 7px); color: var(--warn); border: 1px solid var(--warn); }

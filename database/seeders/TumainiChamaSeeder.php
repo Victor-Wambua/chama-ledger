@@ -264,6 +264,7 @@ class TumainiChamaSeeder extends Seeder
         $this->at($month(9, 12), 3, fn () => $this->chama->update(['loan_method' => LoanMethod::Reducing, 'loan_interest_bps' => 200]));
 
         // [borrower no, amount (KES), term, applied month, day, repayment profile, early settlement month]
+        /** @var list<array{int, int, int, int, int, string, int|null}> $plans */
         $plans = [
             [5, 12_000, 6, 2, 14, 'on_time', null],
             [8, 20_000, 8, 4, 15, 'late_sometimes', 10],
