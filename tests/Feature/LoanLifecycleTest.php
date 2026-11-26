@@ -7,6 +7,7 @@ use App\Enums\AccountCode;
 use App\Enums\LoanMethod;
 use App\Enums\LoanStatus;
 use App\Ledger\LedgerService;
+use App\Ledger\Line;
 use App\Loans\LoanRuleViolation;
 use App\Loans\LoanService;
 use App\Models\Loan;
@@ -117,7 +118,7 @@ it('disburses only an approved loan, only by the treasurer, and builds the sched
 it('will not pay out more cash than the group holds', function () {
     app(ContributionService::class)->record($this->chama, $this->ann, Money::kes(100_000), ($this->day)('2026-01-06'), period: '2026-02');
     $this->ledger->post($this->chama, now(), 'Cash leaves', [
-        App\Ledger\Line::debit(AccountCode::MemberSavings, Money::kes(150_000)), App\Ledger\Line::credit(AccountCode::Cash, Money::kes(150_000)),
+        Line::debit(AccountCode::MemberSavings, Money::kes(150_000)), Line::credit(AccountCode::Cash, Money::kes(150_000)),
     ]);
     $loan = ($this->approvedLoan)(20_000);
 

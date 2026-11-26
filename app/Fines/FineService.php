@@ -58,6 +58,8 @@ final class FineService
                 'period' => $period,
                 'reason' => $reason,
                 'amount_cents' => $amount->cents,
+                'paid_cents' => 0,
+                'status' => FineStatus::Unpaid,
                 'imposed_on' => $on->toDateString(),
                 'imposed_entry_id' => $entry->id,
             ]);
