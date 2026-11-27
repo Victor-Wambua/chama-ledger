@@ -1,0 +1,14 @@
+{
+  "name": "chama-ledger-demo",
+  "private": true,
+  "type": "module",
+  "description": "Browser demo for Chama Ledger: a JavaScript port of the PHP domain logic, tested against vectors produced by the real PHP code.",
+  "scripts": {
+    "test": "node --test test/parity.test.js test/units.test.js",
+    "test:smoke": "node test/smoke.mjs",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

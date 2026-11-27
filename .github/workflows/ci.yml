@@ -54,3 +54,31 @@ jobs:
           php artisan migrate --force
           php artisan chama:demo
           php artisan ledger:verify
+
+  demo:
+    name: Browser demo (port parity and smoke test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+
+      - run: npm ci
+
+      # Runs the JavaScript port against demo/test/vectors.json. The PHP job above checks
+      # that those vectors still match what the real PHP services produce.
+      - name: Parity and unit tests
+        run: npm test
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke test of the key flows
+        run: npm run test:smoke

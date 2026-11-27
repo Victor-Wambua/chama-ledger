@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chama Ledger demo</title>
+<meta name="description" content="A static, in-browser demo of Chama Ledger: double-entry books, loans, merry-go-round turns and M-Pesa statement import for a savings group, on invented data.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header>
+  <p class="banner"><span class="banner-in"><strong>Static demo.</strong> Runs in your browser on invented data; nothing is sent anywhere. The real project is a Laravel (PHP) and SQLite web app: <a href="https://github.com/Victor-Wambua/chama-ledger">source</a>, <a href="https://github.com/Victor-Wambua/chama-ledger#readme">README</a>. <a href="#/about">How this demo works</a>.</span></p>
+</header>
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="Chama Ledger controls">
+    <p class="brand">Chama Ledger</p>
+    <p class="brand-sub">Books for savings groups</p>
+    <nav aria-label="Sections"><ul id="nav"></ul></nav>
+    <div class="actor">
+      <label for="actor">Acting as</label>
+      <select id="actor"></select>
+      <p class="hint" id="actor-hint">Rules depend on who you are: two different officials approve a loan, only the treasurer pays out.</p>
+    </div>
+    <p class="check" id="check" aria-live="off"></p>
+    <div class="rail-actions"><button type="button" class="quiet" id="reset">Reset demo data</button></div>
+    <p class="hint">Changes are kept in this browser only.</p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div id="flash" class="flash" role="status" aria-live="polite"></div>
+    <div id="view"><p>Loading the demo books…</p></div>
+    <noscript><p>This demo needs JavaScript. It runs entirely in your browser.</p></noscript>
+  </main>
+</div>
+<footer class="site">
+  <p>Chama Ledger by Victor Wambua, MIT licence. This page is a demo of the project's domain logic running in your browser, not the application itself. All names, phone numbers, receipt codes and amounts are invented.</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

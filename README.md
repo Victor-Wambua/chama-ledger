@@ -8,6 +8,8 @@
 ![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777bb3.svg)
 ![SQLite](https://img.shields.io/badge/SQLite-003b57.svg)
 
+**[Live demo](https://victor-wambua.github.io/chama-ledger/)**: the books, loans, merry-go-round and M-Pesa import running in your browser on invented data (a JavaScript port of the domain logic, tested against this PHP code).
+
 > **Status: portfolio build.** It runs locally with synthetic sample data ("Tumaini Women's Chama": 24 invented members).
 > It is not deployed anywhere and has no real users. Nothing here talks to M-Pesa, an SMS provider or WhatsApp.
 
@@ -48,6 +50,24 @@ still makes sense in five years.
 | Member statement | On a phone | Group books (dark) |
 |---|---|---|
 | ![Member statement](docs/screenshots/member-statement.png) | ![Mobile dashboard](docs/screenshots/mobile-dashboard.png) | ![Group books in dark mode](docs/screenshots/group-books-dark.png) |
+
+## Live demo
+
+**https://victor-wambua.github.io/chama-ledger/** is a static page (GitHub Pages) that runs in your browser on invented data. Nothing is sent anywhere.
+
+* **How it works.** A Laravel app cannot run on static hosting, so `demo/` holds a **JavaScript port** of the domain logic: `Money`, the ledger, contribution allocation, loan schedules and repayments, the approval rules, the rotation (including PHP's seeded `mt_rand` draw) and the M-Pesa parser, matcher and idempotent import. It is not the PHP code running in the browser.
+* **Why the port can be trusted.** `tests/Feature/DemoParityTest.php` runs the real PHP services over scripted scenarios and compares the output with `demo/test/vectors.json`; `npm test` in `demo/` runs the port against the same vectors (every journal line, balance, schedule and error message). CI runs both, plus a headless-browser smoke test.
+* **Simulated or missing.** The database (state lives in your browser's local storage), sign-in (you choose who you act as), the immutability triggers, fines, expenses, minutes and notifications.
+* **Try it.** Record a contribution and watch arrears clear first; approve a loan as two different officials and pay it out as the treasurer; pay out a merry-go-round round; import the sample statement twice.
+* **After changing PHP behaviour**, regenerate the vectors with `WRITE_DEMO_VECTORS=1 vendor/bin/pest tests/Feature/DemoParityTest.php`, update the port, then run `npm test` in `demo/`. Serve it locally with `node demo/serve.mjs`.
+
+| Overview | Loan schedule |
+|---|---|
+| ![Demo overview](docs/screenshots/demo-overview.png) | ![Loan with an overdue instalment](docs/screenshots/demo-loan-schedule.png) |
+
+| M-Pesa import | On a phone |
+|---|---|
+| ![Importing the sample statement](docs/screenshots/demo-mpesa-import.png) | ![Books on a phone](docs/screenshots/demo-books-mobile.png) |
 
 ## Quick start
 
@@ -133,7 +153,7 @@ Interest and loan penalties are recognised as income when received (cash basis);
 ## Testing
 
 ```bash
-composer test       # Pest: 173 tests, 32,989 assertions, all passing on my machine
+composer test       # Pest: 174 tests, 32,990 assertions, all passing on my machine
 composer lint       # Laravel Pint
 composer analyse    # Larastan, level 6
 composer check      # all three
@@ -168,6 +188,7 @@ database/migrations/   includes the ledger triggers
 database/seeders/      TumainiChamaSeeder (the synthetic chama)
 resources/             Blade views, Tailwind CSS (v4) with design tokens, Alpine
 tests/                 Unit/ and Feature/ (Pest)
+demo/                  the static browser demo: JS port of the domain logic, its parity tests and smoke test
 docs/                  CASE-STUDY.md, MPESA-CSV.md, screenshots/
 ```
 
