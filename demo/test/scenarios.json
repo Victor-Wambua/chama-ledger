@@ -1,0 +1,2379 @@
+[
+ {
+  "name": "contributions: arrears first, one entry per payment",
+  "now": "2026-06-30",
+  "chama": {
+   "cycle_started_on": "2026-01-01",
+   "contribution_cents": 100000,
+   "mgr_contribution_cents": 50000
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 7,
+    "name": "Late Joiner",
+    "phone": "+254700000077",
+    "role": "member",
+    "joined_on": "2026-03-15",
+    "active": true
+   },
+   {
+    "no": 8,
+    "name": "Left Group",
+    "phone": "+254700000078",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": false
+   }
+  ],
+  "steps": [
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "500",
+    "date": "2026-01-08"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2300",
+    "date": "2026-03-05"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1800",
+    "date": "2026-01-08"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1000",
+    "date": "2026-03-01",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "500",
+    "date": "2026-03-01",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1,000.50",
+    "date": "2026-02-10",
+    "method": "mpesa",
+    "reference": "SXX0000001"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "0",
+    "date": "2026-02-10"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "5000",
+    "date": "2026-05-20"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2000",
+    "date": "2026-04-05"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 8,
+    "reason": "Entered against the wrong member"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 8,
+    "reason": "again"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "10000",
+    "date": "2025-12-15"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1234.56",
+    "date": "2026-06-01"
+   }
+  ]
+ },
+ {
+  "name": "loans: flat lifecycle with penalties and early settlement",
+  "now": "2026-09-01",
+  "chama": {
+   "loan_interest_bps": 500,
+   "loan_method": "flat",
+   "loan_penalty_bps": 500,
+   "loan_default_after_days": 90
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   }
+  ],
+  "steps": [
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "9000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "available",
+    "member": 4
+   },
+   {
+    "op": "loanApply",
+    "id": "A",
+    "member": 4,
+    "amount": "20000",
+    "term": 6,
+    "purpose": "Stock",
+    "date": "2026-01-12"
+   },
+   {
+    "op": "loanApply",
+    "id": "X",
+    "member": 4,
+    "amount": "30000",
+    "term": 6,
+    "date": "2026-01-12"
+   },
+   {
+    "op": "loanApply",
+    "id": "X",
+    "member": 4,
+    "amount": "1000",
+    "term": 13,
+    "date": "2026-01-12"
+   },
+   {
+    "op": "loanDecide",
+    "loan": "A",
+    "official": 4,
+    "approve": true
+   },
+   {
+    "op": "loanDecide",
+    "loan": "A",
+    "official": 5,
+    "approve": true
+   },
+   {
+    "op": "loanDecide",
+    "loan": "A",
+    "official": 1,
+    "approve": true
+   },
+   {
+    "op": "loanDecide",
+    "loan": "A",
+    "official": 1,
+    "approve": true
+   },
+   {
+    "op": "loanDecide",
+    "loan": "A",
+    "official": 2,
+    "approve": true
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "A",
+    "treasurer": 1,
+    "date": "2026-01-15"
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "A",
+    "treasurer": 2,
+    "date": "2026-01-15"
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "A",
+    "treasurer": 2,
+    "date": "2026-01-15"
+   },
+   {
+    "op": "available",
+    "member": 4
+   },
+   {
+    "op": "loanRepay",
+    "loan": "A",
+    "amount": "5000",
+    "date": "2026-02-15"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "A",
+    "amount": "100000",
+    "date": "2026-02-16"
+   },
+   {
+    "op": "loanChecks",
+    "date": "2026-04-01"
+   },
+   {
+    "op": "loanChecks",
+    "date": "2026-04-02"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "A",
+    "amount": "4000",
+    "date": "2026-04-03"
+   },
+   {
+    "op": "loanQuote",
+    "loan": "A",
+    "date": "2026-05-01"
+   },
+   {
+    "op": "loanSettle",
+    "loan": "A",
+    "date": "2026-05-01"
+   },
+   {
+    "op": "loanSettle",
+    "loan": "A",
+    "date": "2026-05-02"
+   },
+   {
+    "op": "loanApply",
+    "id": "B",
+    "member": 5,
+    "amount": "12000",
+    "term": 3,
+    "date": "2026-05-02"
+   },
+   {
+    "op": "loanDecide",
+    "loan": "B",
+    "official": 1,
+    "approve": false
+   },
+   {
+    "op": "loanDecide",
+    "loan": "B",
+    "official": 2,
+    "approve": true
+   },
+   {
+    "op": "loanApply",
+    "id": "C",
+    "member": 6,
+    "amount": "8000",
+    "term": 2,
+    "date": "2026-05-03"
+   },
+   {
+    "op": "loanDecide",
+    "loan": "C",
+    "official": 1,
+    "approve": true
+   },
+   {
+    "op": "loanDecide",
+    "loan": "C",
+    "official": 3,
+    "approve": true
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "C",
+    "treasurer": 2,
+    "date": "2026-05-04"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "C",
+    "amount": "4160",
+    "date": "2026-06-04"
+   }
+  ]
+ },
+ {
+  "name": "loans: reducing balance, default flag and recovery",
+  "now": "2026-12-01",
+  "chama": {
+   "loan_interest_bps": 200,
+   "loan_method": "reducing",
+   "loan_penalty_bps": 250,
+   "loan_default_after_days": 60,
+   "approvals_required": 1,
+   "loan_limit_multiple": 4
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   }
+  ],
+  "steps": [
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "6000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "6000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "6000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "6000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "6000",
+    "date": "2026-01-10"
+   },
+   {
+    "op": "loanApply",
+    "id": "R",
+    "member": 4,
+    "amount": "12000",
+    "term": 12,
+    "date": "2026-01-31"
+   },
+   {
+    "op": "loanDecide",
+    "loan": "R",
+    "official": 1,
+    "approve": true
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "R",
+    "treasurer": 2,
+    "date": "2026-01-31"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "R",
+    "amount": "1134.72",
+    "date": "2026-02-28"
+   },
+   {
+    "op": "loanChecks",
+    "date": "2026-05-10"
+   },
+   {
+    "op": "loanChecks",
+    "date": "2026-07-01"
+   },
+   {
+    "op": "loanApply",
+    "id": "Z",
+    "member": 4,
+    "amount": "100",
+    "term": 2,
+    "date": "2026-07-02"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "R",
+    "amount": "3000",
+    "date": "2026-07-02"
+   },
+   {
+    "op": "loanChecks",
+    "date": "2026-07-03"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "R",
+    "amount": "2000",
+    "date": "2026-07-03"
+   },
+   {
+    "op": "loanQuote",
+    "loan": "R",
+    "date": "2026-08-15"
+   },
+   {
+    "op": "loanSettle",
+    "loan": "R",
+    "date": "2026-08-15"
+   },
+   {
+    "op": "loanApply",
+    "id": "Q",
+    "member": 5,
+    "amount": "24000",
+    "term": 1,
+    "date": "2026-08-16"
+   },
+   {
+    "op": "loanApply",
+    "id": "Q",
+    "member": 5,
+    "amount": "23000",
+    "term": 1,
+    "date": "2026-08-16"
+   },
+   {
+    "op": "loanDecide",
+    "loan": "Q",
+    "official": 1,
+    "approve": true
+   },
+   {
+    "op": "loanDisburse",
+    "loan": "Q",
+    "treasurer": 2,
+    "date": "2026-08-17"
+   },
+   {
+    "op": "loanRepay",
+    "loan": "Q",
+    "amount": "23460",
+    "date": "2026-09-17"
+   }
+  ]
+ },
+ {
+  "name": "merry-go-round: draw, pot rules, payouts and swaps",
+  "now": "2026-06-30",
+  "chama": {
+   "mgr_contribution_cents": 50000,
+   "cycle_started_on": "2026-01-01"
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 7,
+    "name": "Neema Sketch",
+    "phone": "+254700000007",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 8,
+    "name": "Left Group",
+    "phone": "+254700000078",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": false
+   }
+  ],
+  "steps": [
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-17",
+    "seed": null
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-17",
+    "seed": 42
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-17",
+    "seed": 42
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-17",
+    "seed": 7
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-02-01",
+    "seed": 20260101
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-01",
+    "seed": 1
+   },
+   {
+    "op": "payout",
+    "treasurer": 2,
+    "date": "2026-01-31"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1000",
+    "date": "2026-01-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "payout",
+    "treasurer": 1,
+    "date": "2026-01-31"
+   },
+   {
+    "op": "swapRequest",
+    "a": 1,
+    "b": 2,
+    "requester": 1,
+    "reason": "School fees in March"
+   },
+   {
+    "op": "swapRequest",
+    "a": 1,
+    "b": 3,
+    "requester": 3
+   },
+   {
+    "op": "swapRequest",
+    "a": 2,
+    "b": 1,
+    "requester": 2
+   },
+   {
+    "op": "swapDecide",
+    "index": 0,
+    "chair": 2,
+    "approve": true
+   },
+   {
+    "op": "swapDecide",
+    "index": 0,
+    "chair": 1,
+    "approve": true
+   },
+   {
+    "op": "swapDecide",
+    "index": 0,
+    "chair": 1,
+    "approve": true
+   },
+   {
+    "op": "swapRequest",
+    "a": 4,
+    "b": 5,
+    "requester": 4
+   },
+   {
+    "op": "swapDecide",
+    "index": 1,
+    "chair": 1,
+    "approve": false
+   },
+   {
+    "op": "payout",
+    "treasurer": 2,
+    "date": "2026-01-31"
+   },
+   {
+    "op": "payout",
+    "treasurer": 2,
+    "date": "2026-02-28"
+   },
+   {
+    "op": "rotationGenerate",
+    "firstMonth": "2026-01-01",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "name": "mpesa: matching, queue, idempotent re-import",
+  "now": "2026-03-31",
+  "chama": {
+   "cycle_started_on": "2026-03-01",
+   "contribution_cents": 100000
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-03-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-03-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "member",
+    "joined_on": "2026-03-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-03-01",
+    "active": true
+   },
+   {
+    "no": 9,
+    "name": "Twin Phone",
+    "phone": "+254700000009",
+    "role": "member",
+    "joined_on": "2026-03-01",
+    "active": false
+   }
+  ],
+  "steps": [
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone,account_ref,payer_name\nSAA1B2C3D4,2026-03-02 09:15:00,1000.00,0700 000 001,,Wanjiru Test\nSAA1B2C3D5,2026-03-03 18:40:12,1000,254700000002,CHAMA-002,Achieng Demo\nSAA1B2C3D6,2026-03-04 07:05:00,1000,0799999999,CHAMA-003,Someone Else\nSAA1B2C3D7,2026-03-05 12:00:00,500,0711111111,sav,Wanjiru Tst\nSAA1B2C3D8,2026-03-06,2500.50,,CHAMA 004,\n"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone,account_ref,payer_name\nSAA1B2C3D4,2026-03-02 09:15:00,1000.00,0700 000 001,,Wanjiru Test\nSAA1B2C3D5,2026-03-03 18:40:12,1000,254700000002,CHAMA-002,Achieng Demo\nSAA1B2C3D6,2026-03-04 07:05:00,1000,0799999999,CHAMA-003,Someone Else\nSAA1B2C3D7,2026-03-05 12:00:00,500,0711111111,sav,Wanjiru Tst\nSAA1B2C3D8,2026-03-06,2500.50,,CHAMA 004,\n"
+   },
+   {
+    "op": "suggest",
+    "name": "Wanjiru Tst"
+   },
+   {
+    "op": "suggest",
+    "name": "Tst Wanjiru"
+   },
+   {
+    "op": "suggest",
+    "name": "achieng"
+   },
+   {
+    "op": "suggest",
+    "name": ""
+   },
+   {
+    "op": "resolve",
+    "receipt": "SAA1B2C3D7",
+    "member": 1
+   },
+   {
+    "op": "resolve",
+    "receipt": "SAA1B2C3D7",
+    "member": 1
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nOVR0000001,2026-03-01,100,0700000001\nOVR0000002,2026-03-02,100,0700000001\n"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nOVR0000002,2026-03-02,100,0700000001\nOVR0000003,2026-03-03,100,0700000001\nOVR0000003,2026-03-03,100,0700000001\n"
+   },
+   {
+    "op": "import",
+    "csv": "﻿Receipt,DATE,Amount,Phone,Account_Ref,Payer_Name\n\nabc123xyz9,06/03/2026 14:30,\"1,250.50\",+254 700 000 001,CHAMA-001,\n"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone,account_ref\nGOOD123456,2026-03-01,100,0700000001,\nbad,2026-03-01,100,,\nGOOD123457,31/02/2026,100,,\nGOOD123458,2026-03-01,-5,,\nGOOD123459,2026-03-01,1.234,,\nGOOD123460,2026-03-01,KES 1,500,,CHAMA-2\n"
+   },
+   {
+    "op": "import",
+    "csv": "date,amount\n2026-01-01,100\n"
+   },
+   {
+    "op": "import",
+    "csv": ""
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone,account_ref,payer_name\nQUOTE00001,2026-03-09 08:00,750,,\"CHAMA-003\",\"Baraka, \"\"BJ\"\" Sample\"\nQUOTE00002,2026-03-09 08:01,300,0722222222,\"CHAMA\n-004\",\n"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone,account_ref\nPHONEREF01,2026-03-10,500,0700000002,CHAMA-003\nPHONEREF02,2026-03-10,500,0700000009,\nPHONEREF03,2026-03-10,500,,CHAMA-099\n"
+   },
+   {
+    "op": "ignore",
+    "receipt": "PHONEREF01",
+    "reason": "Wrong paybill, refund to payer"
+   },
+   {
+    "op": "ignore",
+    "receipt": "PHONEREF02",
+    "reason": "Not a chama payment"
+   },
+   {
+    "op": "resolve",
+    "receipt": "PHONEREF02",
+    "member": 9
+   },
+   {
+    "op": "resolve",
+    "receipt": "PHONEREF03",
+    "member": 4
+   },
+   {
+    "op": "match",
+    "phone": "0700000001",
+    "ref": null
+   },
+   {
+    "op": "match",
+    "phone": "0700000001",
+    "ref": "CHAMA-001"
+   },
+   {
+    "op": "match",
+    "phone": "0700000002",
+    "ref": "CHAMA-003"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "chama-1"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "Chama 001"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "CHAMA_001"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "CHAMA001"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "CHAMA-099"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "SAVINGS"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "CHAMA-001 rent"
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": ""
+   },
+   {
+    "op": "match",
+    "phone": "0700 000 003",
+    "ref": null
+   },
+   {
+    "op": "match",
+    "phone": "700000004",
+    "ref": "chama#4"
+   },
+   {
+    "op": "match",
+    "phone": "12345",
+    "ref": null
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": null
+   },
+   {
+    "op": "match",
+    "phone": "0700000009",
+    "ref": null
+   },
+   {
+    "op": "match",
+    "phone": null,
+    "ref": "CHAMA:0009"
+   }
+  ]
+ },
+ {
+  "name": "ledger: 160 random contributions and voids",
+  "now": "2026-12-01",
+  "chama": {
+   "cycle_started_on": "2026-01-01",
+   "contribution_cents": 150000,
+   "mgr_contribution_cents": 50000
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 7,
+    "name": "Neema Sketch",
+    "phone": "+254700000007",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 8,
+    "name": "Tumaini Draft",
+    "phone": "+254700000008",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   }
+  ],
+  "steps": [
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "470.85",
+    "date": "2026-07-16",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2246.70",
+    "date": "2026-07-05",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "1876.35",
+    "date": "2026-09-14",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "3732.44",
+    "date": "2026-01-19",
+    "kind": "savings",
+    "period": "2026-06"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 3,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1853.80",
+    "date": "2026-04-27",
+    "kind": "merry_go_round",
+    "period": "2026-04"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1271.80",
+    "date": "2026-01-19",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2036.73",
+    "date": "2026-09-24",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3215.30",
+    "date": "2026-08-13",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "424.31",
+    "date": "2026-08-18",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1126.32",
+    "date": "2026-08-15",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3928.21",
+    "date": "2026-03-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1511.10",
+    "date": "2026-07-01",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "981.07",
+    "date": "2026-07-14",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 13,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1740.52",
+    "date": "2026-07-07",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "3913.13",
+    "date": "2026-04-20",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2724.66",
+    "date": "2026-03-05",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "2061.99",
+    "date": "2026-01-18",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "637.60",
+    "date": "2026-07-03",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "2155.33",
+    "date": "2026-06-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1500.46",
+    "date": "2026-09-21",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3916.67",
+    "date": "2026-03-22",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 22,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1469.40",
+    "date": "2026-01-19",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2447.45",
+    "date": "2026-07-20",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3808.42",
+    "date": "2026-03-01",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "3497.43",
+    "date": "2026-03-06",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3666.32",
+    "date": "2026-03-23",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3364.85",
+    "date": "2026-06-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2600.86",
+    "date": "2026-06-13",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "2442.67",
+    "date": "2026-08-26",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 31,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1589.96",
+    "date": "2026-06-19",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "3016.97",
+    "date": "2026-02-16",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2529.30",
+    "date": "2026-04-17",
+    "kind": "merry_go_round",
+    "period": "2026-07"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1553.70",
+    "date": "2026-08-17",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "862.55",
+    "date": "2026-08-02",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1155.60",
+    "date": "2026-04-23",
+    "kind": "savings",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2096.80",
+    "date": "2026-09-27",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "772.93",
+    "date": "2026-06-16",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2402.86",
+    "date": "2026-03-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3553.15",
+    "date": "2026-03-10",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 42,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "561.88",
+    "date": "2026-09-07",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "3386.97",
+    "date": "2026-01-12",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1455.78",
+    "date": "2026-04-13",
+    "kind": "savings",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2136.50",
+    "date": "2026-01-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1553.19",
+    "date": "2026-07-02",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3030.56",
+    "date": "2026-07-07",
+    "kind": "savings",
+    "period": "2026-05"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1823.92",
+    "date": "2026-01-11",
+    "kind": "savings",
+    "period": "2026-04"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "386.88",
+    "date": "2026-04-27",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "891.49",
+    "date": "2026-01-12",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2584.78",
+    "date": "2026-08-17",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "1157.79",
+    "date": "2026-05-18",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 54,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "714.36",
+    "date": "2026-08-03",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1937.53",
+    "date": "2026-02-12",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1685.06",
+    "date": "2026-03-13",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "2073.59",
+    "date": "2026-03-14",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2394.16",
+    "date": "2026-06-15",
+    "kind": "savings",
+    "period": "2026-02"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2230.72",
+    "date": "2026-09-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3234.53",
+    "date": "2026-07-08",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1181.26",
+    "date": "2026-02-01",
+    "kind": "merry_go_round",
+    "period": "2026-02"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "210.78",
+    "date": "2026-04-09",
+    "kind": "merry_go_round",
+    "period": "2026-04"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "828.78",
+    "date": "2026-02-05",
+    "kind": "merry_go_round",
+    "period": "2026-08"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1312.38",
+    "date": "2026-05-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3460.11",
+    "date": "2026-07-18",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "3267.24",
+    "date": "2026-08-15",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2059.37",
+    "date": "2026-04-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2277.62",
+    "date": "2026-03-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1396.07",
+    "date": "2026-09-26",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2100.32",
+    "date": "2026-06-27",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1493.25",
+    "date": "2026-05-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "3073.26",
+    "date": "2026-09-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "379.71",
+    "date": "2026-03-02",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "544.92",
+    "date": "2026-05-27",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1978.65",
+    "date": "2026-01-08",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "819.30",
+    "date": "2026-01-25",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1420.95",
+    "date": "2026-08-06",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "2142.80",
+    "date": "2026-05-15",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "182.45",
+    "date": "2026-03-20",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2952.54",
+    "date": "2026-02-21",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "2620.27",
+    "date": "2026-01-14",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 83,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1844.36",
+    "date": "2026-04-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "986.57",
+    "date": "2026-09-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3577.30",
+    "date": "2026-02-25",
+    "kind": "savings",
+    "period": "2026-04"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "478.18",
+    "date": "2026-08-09",
+    "kind": "savings",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "343.54",
+    "date": "2026-01-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "2513.51",
+    "date": "2026-09-22",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 90,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "12.64",
+    "date": "2026-04-19",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3126.53",
+    "date": "2026-04-28",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "815.34",
+    "date": "2026-05-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "2469.95",
+    "date": "2026-05-02",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "2985.88",
+    "date": "2026-07-07",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "3669.53",
+    "date": "2026-07-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3904.10",
+    "date": "2026-09-01",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1170.07",
+    "date": "2026-04-22",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 99,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3101.52",
+    "date": "2026-04-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3150.77",
+    "date": "2026-02-08",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "470.62",
+    "date": "2026-02-17",
+    "kind": "savings",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "3640.94",
+    "date": "2026-01-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "780.99",
+    "date": "2026-02-22",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "3385.88",
+    "date": "2026-06-27",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1771.93",
+    "date": "2026-05-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "154.34",
+    "date": "2026-05-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "659.99",
+    "date": "2026-02-18",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "185.04",
+    "date": "2026-03-27",
+    "kind": "savings",
+    "period": "2026-02"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 110,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3670.88",
+    "date": "2026-08-27",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "286.21",
+    "date": "2026-09-20",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1127.66",
+    "date": "2026-07-21",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "1156.67",
+    "date": "2026-05-06",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 115,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "210.84",
+    "date": "2026-07-19",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2086.17",
+    "date": "2026-01-16",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "358.50",
+    "date": "2026-02-21",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "220.31",
+    "date": "2026-08-14",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "161.36",
+    "date": "2026-04-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1384.37",
+    "date": "2026-01-16",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "3350.62",
+    "date": "2026-06-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "2580.59",
+    "date": "2026-08-26",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 124,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "2220.68",
+    "date": "2026-06-27",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2664.65",
+    "date": "2026-08-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "1767.38",
+    "date": "2026-08-17",
+    "kind": "savings",
+    "period": "2026-06"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3756.26",
+    "date": "2026-08-21",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1796.63",
+    "date": "2026-09-02",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1507.28",
+    "date": "2026-04-23",
+    "kind": "merry_go_round",
+    "period": "2026-09"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 131,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3251.04",
+    "date": "2026-04-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3452.93",
+    "date": "2026-03-28",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "14.06",
+    "date": "2026-06-13",
+    "kind": "savings",
+    "period": "2026-01"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2774.78",
+    "date": "2026-05-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3107.47",
+    "date": "2026-04-14",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 137,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "2723.88",
+    "date": "2026-06-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1510.89",
+    "date": "2026-06-12",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2970.74",
+    "date": "2026-06-25",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "3325.67",
+    "date": "2026-05-26",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 142,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3914.72",
+    "date": "2026-05-27",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1177.73",
+    "date": "2026-02-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "3068.78",
+    "date": "2026-02-21",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3740.35",
+    "date": "2026-01-10",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "2432.28",
+    "date": "2026-01-19",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "3787.93",
+    "date": "2026-05-04",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3742.18",
+    "date": "2026-03-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "487.19",
+    "date": "2026-08-10",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "576.72",
+    "date": "2026-02-11",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3.89",
+    "date": "2026-01-24",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "3019.74",
+    "date": "2026-07-01",
+    "kind": "savings",
+    "period": "2026-06"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2786.54",
+    "date": "2026-06-17",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "169.79",
+    "date": "2026-02-22",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1245.08",
+    "date": "2026-01-03",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "2509.85",
+    "date": "2026-05-20",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3863.14",
+    "date": "2026-04-17",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "3564.95",
+    "date": "2026-02-02",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 160,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "1326.16",
+    "date": "2026-05-11",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "3897.01",
+    "date": "2026-02-04",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2809.18",
+    "date": "2026-02-09",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "3575.15",
+    "date": "2026-02-10",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 165,
+    "reason": "Entered in error"
+   },
+   {
+    "op": "contribute",
+    "member": 8,
+    "amount": "1546.12",
+    "date": "2026-05-19",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 1,
+    "amount": "1936.33",
+    "date": "2026-03-08",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "3428.82",
+    "date": "2026-01-13",
+    "kind": "savings",
+    "period": "2026-09"
+   },
+   {
+    "op": "contribute",
+    "member": 6,
+    "amount": "2897.38",
+    "date": "2026-07-05",
+    "kind": "merry_go_round"
+   },
+   {
+    "op": "contribute",
+    "member": 7,
+    "amount": "1239.83",
+    "date": "2026-01-18",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 4,
+    "amount": "3824.08",
+    "date": "2026-04-03",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 5,
+    "amount": "1212.21",
+    "date": "2026-06-28",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "2341.34",
+    "date": "2026-06-25",
+    "kind": "savings",
+    "period": "2026-06"
+   },
+   {
+    "op": "contribute",
+    "member": 2,
+    "amount": "1448.94",
+    "date": "2026-06-13",
+    "kind": "savings"
+   },
+   {
+    "op": "contribute",
+    "member": 3,
+    "amount": "1911.87",
+    "date": "2026-05-22",
+    "kind": "savings"
+   },
+   {
+    "op": "voidContribution",
+    "ref": 176,
+    "reason": "Entered in error"
+   }
+  ]
+ }
+]
