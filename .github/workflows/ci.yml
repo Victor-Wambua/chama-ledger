@@ -57,7 +57,8 @@ jobs:
 
   demo:
     name: Browser demo (port parity and smoke test)
-    runs-on: ubuntu-latest
+    # Pinned: Playwright's browser dependencies are not available on the newest runner image yet.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: demo
