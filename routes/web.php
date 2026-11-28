@@ -13,6 +13,7 @@ use App\Http\Controllers\LoanController;
 use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MpesaController;
+use App\Http\Controllers\PaymentRequestController;
 use App\Http\Controllers\RotationController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StatementController;
@@ -73,6 +74,11 @@ Route::middleware(['auth', 'chama'])->group(function () {
 
     Route::get('/mpesa', [MpesaController::class, 'index'])->name('mpesa.index');
     Route::post('/mpesa/import', [MpesaController::class, 'import'])->name('mpesa.import');
+    Route::get('/mpesa/prompts', [PaymentRequestController::class, 'index'])->name('mpesa.prompts.index');
+    Route::post('/mpesa/prompts', [PaymentRequestController::class, 'store'])->name('mpesa.prompts.store');
+    Route::post('/mpesa/prompts/check-all', [PaymentRequestController::class, 'checkAll'])->name('mpesa.prompts.check-all');
+    Route::post('/mpesa/prompts/{prompt}/check', [PaymentRequestController::class, 'check'])->name('mpesa.prompts.check');
+    Route::post('/mpesa/prompts/{prompt}/dismiss', [PaymentRequestController::class, 'dismiss'])->name('mpesa.prompts.dismiss');
     Route::get('/mpesa/unmatched', [MpesaController::class, 'unmatched'])->name('mpesa.unmatched');
     Route::post('/mpesa/{tx}/resolve', [MpesaController::class, 'resolve'])->name('mpesa.resolve');
     Route::post('/mpesa/{tx}/ignore', [MpesaController::class, 'ignore'])->name('mpesa.ignore');

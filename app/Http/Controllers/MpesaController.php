@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Enums\MpesaStatus;
+use App\Enums\PaymentRequestStatus;
 use App\Ledger\LedgerException;
 use App\Models\Chama;
 use App\Models\Member;
 use App\Models\MpesaImport;
 use App\Models\MpesaTransaction;
+use App\Models\PaymentRequest;
 use App\Mpesa\MemberMatcher;
 use App\Mpesa\MpesaImportService;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +30,7 @@ class MpesaController extends Controller
             'imports' => MpesaImport::query()->where('chama_id', $chama->id)->orderByDesc('id')->limit(15)->get(),
             'recent' => MpesaTransaction::query()->with('member')->where('chama_id', $chama->id)->orderByDesc('paid_at')->limit(30)->get(),
             'unmatchedCount' => MpesaTransaction::query()->where('chama_id', $chama->id)->where('status', MpesaStatus::Unmatched->value)->count(),
+            'reviewCount' => PaymentRequest::query()->where('chama_id', $chama->id)->where('status', PaymentRequestStatus::Review->value)->count(),
         ]);
     }
 
@@ -63,6 +66,7 @@ class MpesaController extends Controller
         return view('mpesa.unmatched', [
             'queue' => $queue->map(fn (MpesaTransaction $t) => ['tx' => $t, 'suggestions' => $matcher->suggest($chama, $t->payer_name)]),
             'members' => Member::query()->where('chama_id', $chama->id)->where('active', true)->orderBy('member_no')->get(),
+            'reviews' => PaymentRequest::query()->with('member')->where('chama_id', $chama->id)->where('status', PaymentRequestStatus::Review->value)->orderBy('id')->get(),
         ]);
     }
 

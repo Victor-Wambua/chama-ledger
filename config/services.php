@@ -30,6 +30,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // The payments gateway that sends M-Pesa prompts (https://github.com/Victor-Wambua/mpesa-gateway).
+    // Leave both empty to switch prompts off. The secret key belongs in .env only, never in the repo.
+    'mpesa_gateway' => [
+        'url' => env('GATEWAY_URL'),
+        'secret_key' => env('GATEWAY_SECRET_KEY'),
+        'timeout' => 10,
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

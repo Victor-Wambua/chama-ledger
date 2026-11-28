@@ -1,6 +1,7 @@
 <x-layouts.app title="M-Pesa import">
     <x-page-header title="M-Pesa statement import" sub="Upload a CSV of paybill or till payments. Members are matched by phone number, then by a reference like CHAMA-012. Uploading the same payments twice does no harm.">
-        <a class="btn btn-quiet" href="{{ route('mpesa.unmatched') }}">Unmatched queue @if ($unmatchedCount)<x-badge tone="warn">{{ $unmatchedCount }}</x-badge>@endif</a>
+        <a class="btn btn-quiet" href="{{ route('mpesa.prompts.index') }}">Request by prompt</a>
+        <a class="btn btn-quiet" href="{{ route('mpesa.unmatched') }}">Unmatched queue @if ($unmatchedCount + $reviewCount)<x-badge tone="warn">{{ $unmatchedCount + $reviewCount }}</x-badge>@endif</a>
     </x-page-header>
 
     @can('record-money')

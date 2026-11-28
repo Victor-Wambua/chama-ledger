@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Contracts\MpesaPromptService;
 use App\Contracts\TextGateway;
 use App\Enums\Role;
 use App\Ledger\LedgerService;
@@ -17,7 +18,10 @@ use App\Models\Member;
 use App\Models\MgrSlot;
 use App\Models\MgrSwapRequest;
 use App\Models\MpesaTransaction;
+use App\Models\PaymentRequest;
 use App\Models\User;
+use App\Mpesa\Gateway\HttpMpesaPromptService;
+use App\Mpesa\Gateway\UnconfiguredPromptService;
 use App\Notifications\Channels\LogTextGateway;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
@@ -37,6 +41,17 @@ class AppServiceProvider extends ServiceProvider
         // Message delivery. Both are log STUBS; bind a real TextGateway here to send for real.
         $this->app->bind(TextGateway::class.'.sms', fn () => new LogTextGateway('SMS'));
         $this->app->bind(TextGateway::class.'.whatsapp', fn () => new LogTextGateway('WhatsApp'));
+
+        // M-Pesa prompts go through the payments gateway when GATEWAY_URL and GATEWAY_SECRET_KEY are set.
+        // Without them every call says so and sends nothing. Tests bind a fake and never reach the network.
+        $this->app->bind(MpesaPromptService::class, function (): MpesaPromptService {
+            $url = (string) config('services.mpesa_gateway.url');
+            $key = (string) config('services.mpesa_gateway.secret_key');
+
+            return $url !== '' && $key !== ''
+                ? new HttpMpesaPromptService($url, $key, (int) config('services.mpesa_gateway.timeout', 10))
+                : new UnconfiguredPromptService;
+        });
     }
 
     public function boot(): void
@@ -53,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
             'loan_repayment' => LoanRepayment::class,
             'mgr_slot' => MgrSlot::class,
             'mpesa_transaction' => MpesaTransaction::class,
+            'payment_request' => PaymentRequest::class,
         ]);
 
         $this->defineAbilities();
@@ -95,5 +111,6 @@ class AppServiceProvider extends ServiceProvider
         $scoped('slot', MgrSlot::class);
         $scoped('swap', MgrSwapRequest::class);
         $scoped('tx', MpesaTransaction::class);
+        $scoped('prompt', PaymentRequest::class);
     }
 }
