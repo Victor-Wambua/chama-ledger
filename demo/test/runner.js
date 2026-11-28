@@ -8,6 +8,7 @@ import * as contributions from '../src/domain/contributions.js';
 import * as loans from '../src/domain/loans.js';
 import * as rotation from '../src/domain/rotation.js';
 import * as mpesa from '../src/domain/mpesa.js';
+import * as prompts from '../src/domain/prompts.js';
 
 const RULE_KEYS = {
   contribution_cents: 'contributionCents', mgr_contribution_cents: 'mgrContributionCents', loan_interest_bps: 'loanBps',
@@ -26,6 +27,7 @@ export async function runScenario(sc) {
   const results = [];
   const contributionSteps = {};
   const swapIds = [];
+  const requests = {};
 
   for (const [index, s] of sc.steps.entries()) {
     try {
@@ -95,6 +97,21 @@ export async function runScenario(sc) {
         const r = mpesa.matchMember(state, s.phone, s.ref);
         return { member: r.member?.no ?? null, method: r.method, note: r.note };
       }
+      case 'promptOpen': {
+        const r = prompts.openRequest(state, member(s.member), parseMoney(s.amount), s.period ?? null);
+        requests[s.id] = r.id;
+        return { status: r.status };
+      }
+      case 'promptPay': {
+        const r = state.paymentRequests.find((x) => x.id === requests[s.request]);
+        const p = s.payment;
+        const out = prompts.applyPayment(state, r.id, {
+          id: p.id, reference: p.reference ?? r.reference, amountKes: p.amountKes ?? r.amountCents / 100, status: p.status,
+          receipt: p.receipt ?? null, phoneMasked: '2547****001', flags: p.flags ?? [], updatedAt: p.updatedAt ?? '2026-03-10T09:00:20.000Z',
+        });
+        return { kind: out.kind, reason: out.reason, splits: out.splits, status: r.status };
+      }
+      case 'promptDismiss': return { status: prompts.dismissRequest(state, requests[s.request], s.reason).status };
       default: throw new Error(`Unknown op ${s.op}`);
     }
   }
@@ -131,5 +148,6 @@ function snapshot(state) {
     swaps: state.swaps.map((s) => [s.status, no(s.requestedBy)]),
     mpesa: state.mpesaTx.map((t) => [t.receipt, t.status, t.matchMethod, no(t.memberId), t.amountCents, t.note]),
     contributions: state.contributions.map((c) => [no(c.memberId), c.kind, c.period, c.amountCents, c.voidedAt !== null]),
+    paymentRequests: (state.paymentRequests ?? []).map((r) => [no(r.memberId), r.amountCents, r.period, r.status, r.receipt, r.reviewReason]),
   };
 }

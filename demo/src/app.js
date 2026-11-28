@@ -5,6 +5,7 @@ import { esc } from './ui/dom.js';
 import { flash } from './ui/common.js';
 import * as overview from './ui/overview.js';
 import * as pay from './ui/pay.js';
+import * as prompt from './ui/prompt.js';
 import * as loans from './ui/loans.js';
 import * as rotation from './ui/rotation.js';
 import * as mpesa from './ui/mpesa.js';
@@ -15,6 +16,7 @@ import * as about from './ui/about.js';
 const ROUTES = [
   { key: '', label: 'Overview', mod: overview },
   { key: 'pay', label: 'Record a contribution', mod: pay },
+  { key: 'prompt', label: 'Request by M-Pesa', mod: prompt },
   { key: 'loans', label: 'Loans', mod: loans },
   { key: 'rotation', label: 'Merry-go-round', mod: rotation },
   { key: 'mpesa', label: 'M-Pesa import', mod: mpesa },
@@ -142,6 +144,7 @@ document.addEventListener('change', (event) => {
 $('reset').addEventListener('click', async () => {
   await store.reset();
   mpesa.resetImport();
+  prompt.resetPrompts();
   books.resetBooks();
   chromeBuilt = false;
   flash('Demo data restored to the starting books.', 'info');
@@ -158,6 +161,7 @@ store.listeners.add(() => render());
 
 store.init().then(() => {
   render({ navigated: true });
+  prompt.resume();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

@@ -22,8 +22,8 @@ export function createState(rules = {}, members = []) {
     v: 1,
     chama: { ...RULES_DEFAULT, ...rules },
     members: members.map((m) => ({ active: true, role: 'member', joinedOn: (rules.cycleStartedOn ?? RULES_DEFAULT.cycleStartedOn), ...m })),
-    entries: [], contributions: [], loans: [], slots: [], swaps: [], mpesaTx: [], imports: [],
-    seq: { entry: 1, contribution: 1, loan: 1, installment: 1, repayment: 1, slot: 1, swap: 1, import: 1, mpesa: 1 },
+    entries: [], contributions: [], loans: [], slots: [], swaps: [], mpesaTx: [], imports: [], paymentRequests: [], sandboxTests: [],
+    seq: { entry: 1, contribution: 1, loan: 1, installment: 1, repayment: 1, slot: 1, swap: 1, import: 1, mpesa: 1, paymentRequest: 1 },
   };
 }
 

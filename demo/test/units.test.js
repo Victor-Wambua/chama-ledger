@@ -36,12 +36,14 @@ test('the offline cache lists every file the page loads', () => {
   for (const f of walk(join(root, 'src'))) assert.ok(sw.includes(`'${relative(root, f)}'`), `${relative(root, f)} missing from sw.js`);
 });
 
-test('no network calls or external hosts in the demo source', () => {
+test('the only network code is the gateway client, and the only hosts are the two gateways and the repository', () => {
   const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
+  const allowed = ['https://github.com/Victor-Wambua/', 'https://mpesa-gateway.victorwambua004.workers.dev', 'https://gateway-sbx.victorwambua004.workers.dev', 'http://www.w3.org/', 'http://localhost'];
   for (const f of [...walk(join(root, 'src')), join(root, 'index.html'), join(root, 'styles.css')]) {
     const text = readFileSync(f, 'utf8');
-    assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(text), `${f} makes a network call`);
-    const externals = (text.match(/https?:\/\/[^\s"'`)<]+/g) ?? []).filter((u) => !u.startsWith('https://github.com/Victor-Wambua/chama-ledger') && !u.startsWith('http://www.w3.org/') && !u.startsWith('http://localhost'));
-    assert.deepEqual(externals, [], `${f} references external hosts`);
+    const rel = relative(root, f);
+    if (rel !== join('src', 'gateway', 'client.js')) assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(text), `${rel} makes a network call`);
+    const externals = (text.match(/https?:\/\/[^\s"'`)<]+/g) ?? []).filter((u) => !allowed.some((a) => u.startsWith(a)));
+    assert.deepEqual(externals, [], `${rel} references external hosts`);
   }
 });

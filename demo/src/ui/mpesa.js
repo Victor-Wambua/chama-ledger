@@ -4,6 +4,7 @@ import { sampleStatement } from '../seed.js';
 import { dateLabel } from '../domain/dates.js';
 import { esc, num, phone } from './dom.js';
 import { buttonAction, flash } from './common.js';
+import { heldHtml, dismissClick } from './prompt.js';
 
 let lastImport = null; // the latest import summary, shown until the next action elsewhere
 
@@ -80,6 +81,8 @@ ${queue.length ? `<div class="tablewrap"><table class="stack">
   }).join('')}</tbody></table></div>
 <p class="muted notice">Assigning moves the money from unidentified receipts to that member's savings. Setting aside leaves it visible as unidentified, for a refund or a payment that was not for the chama. A name is only ever a hint.</p>` : '<p>No payments are waiting.</p>'}
 
+${heldHtml()}
+
 <h2>Latest payments from statements</h2>
 <div class="tablewrap"><table class="stack">
   <caption class="sr">Latest statement payments</caption>
@@ -132,6 +135,7 @@ export const clicks = {
     const memberId = Number(sel.value);
     await buttonAction((s) => resolvePayment(s, id, s.members.find((m) => m.id === memberId)), `Assigned to ${esc(store.member(memberId).name)}. The cash did not move; the credit moved from unidentified receipts to their savings.`);
   },
+  'dismiss-prompt': dismissClick,
   async ignore(el) {
     const id = Number(el.dataset.id);
     await buttonAction((s) => ignorePayment(s, id, 'Set aside in the demo'), 'Payment set aside. The money stays visible as unidentified.');

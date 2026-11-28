@@ -1069,6 +1069,632 @@
   ]
  },
  {
+  "name": "prompts: gateway-confirmed posting is idempotent",
+  "now": "2026-03-31",
+  "chama": {
+   "cycle_started_on": "2026-01-01",
+   "contribution_cents": 100000,
+   "mgr_contribution_cents": 50000
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 7,
+    "name": "No Phone",
+    "phone": null,
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 8,
+    "name": "Left Group",
+    "phone": "+254700000078",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": false
+   }
+  ],
+  "steps": [
+   {
+    "op": "promptOpen",
+    "id": "a",
+    "member": 4,
+    "amount": "2500"
+   },
+   {
+    "op": "promptPay",
+    "request": "a",
+    "payment": {
+     "id": "pay_idem_a",
+     "status": "pending"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "a",
+    "payment": {
+     "id": "pay_idem_a",
+     "status": "succeeded",
+     "receipt": "PRM0000001",
+     "amountKes": 2500
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "a",
+    "payment": {
+     "id": "pay_idem_a",
+     "status": "succeeded",
+     "receipt": "PRM0000001"
+    }
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nPRM0000001,2026-03-10 12:00:20,2500,0700000004\nPRM0000099,2026-03-11 08:00:00,1000,0700000005\n"
+   },
+   {
+    "op": "promptOpen",
+    "id": "b",
+    "member": 5,
+    "amount": "1,000",
+    "period": "2026-02"
+   },
+   {
+    "op": "promptPay",
+    "request": "b",
+    "payment": {
+     "id": "pay_idem_b",
+     "status": "succeeded",
+     "receipt": "prm0000002"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "b",
+    "payment": {
+     "id": "pay_idem_b",
+     "status": "succeeded",
+     "receipt": "PRM0000002"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "c",
+    "member": 2,
+    "amount": "1000"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nPRM0000003,2026-03-10 12:00:10,1000,0700000002\n"
+   },
+   {
+    "op": "promptPay",
+    "request": "c",
+    "payment": {
+     "id": "pay_idem_c",
+     "status": "succeeded",
+     "receipt": "PRM0000003"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "c",
+    "payment": {
+     "id": "pay_idem_c",
+     "status": "succeeded",
+     "receipt": "PRM0000003"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "d",
+    "member": 3,
+    "amount": "1000"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nPRM0000004,2026-03-10 12:00:10,1000,0799999999\n"
+   },
+   {
+    "op": "promptPay",
+    "request": "d",
+    "payment": {
+     "id": "pay_idem_d",
+     "status": "succeeded",
+     "receipt": "PRM0000004"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "d",
+    "payment": {
+     "id": "pay_idem_d",
+     "status": "succeeded",
+     "receipt": "PRM0000004"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "e",
+    "member": 1,
+    "amount": "1000"
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nPRM0000005,2026-03-10 12:00:10,1000,0700000006\n"
+   },
+   {
+    "op": "promptPay",
+    "request": "e",
+    "payment": {
+     "id": "pay_idem_e",
+     "status": "succeeded",
+     "receipt": "PRM0000005"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "e",
+    "payment": {
+     "id": "pay_idem_e",
+     "status": "succeeded",
+     "receipt": "PRM0000005"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "f",
+    "member": 6,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "f",
+    "payment": {
+     "id": "pay_idem_a",
+     "status": "succeeded",
+     "receipt": "PRM0000006"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "f",
+    "payment": {
+     "id": "pay_idem_f",
+     "status": "succeeded",
+     "receipt": "PRM0000006",
+     "updatedAt": "2026-03-10T22:30:00.000Z"
+    }
+   },
+   {
+    "op": "import",
+    "csv": "receipt,date,amount,phone\nPRM0000006,2026-03-10 12:00:10,1000,0700000006\n"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 1,
+    "amount": "10.50"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 1,
+    "amount": "0"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 1,
+    "amount": "150001"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 1,
+    "amount": "1000",
+    "period": "2026-13"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 7,
+    "amount": "1000"
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 8,
+    "amount": "1000"
+   },
+   {
+    "op": "promptOpen",
+    "id": "h",
+    "member": 1,
+    "amount": "150000"
+   }
+  ]
+ },
+ {
+  "name": "prompts: held, failed and timed-out payments never post",
+  "now": "2026-03-31",
+  "chama": {
+   "cycle_started_on": "2026-01-01",
+   "contribution_cents": 100000
+  },
+  "members": [
+   {
+    "no": 1,
+    "name": "Wanjiru Test",
+    "phone": "+254700000001",
+    "role": "chairperson",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 2,
+    "name": "Achieng Demo",
+    "phone": "+254700000002",
+    "role": "treasurer",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 3,
+    "name": "Baraka Sample",
+    "phone": "+254700000003",
+    "role": "secretary",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 4,
+    "name": "Kamau Example",
+    "phone": "+254700000004",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 5,
+    "name": "Zawadi Mock",
+    "phone": "+254700000005",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 6,
+    "name": "Imani Fixture",
+    "phone": "+254700000006",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 7,
+    "name": "No Phone",
+    "phone": null,
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": true
+   },
+   {
+    "no": 8,
+    "name": "Left Group",
+    "phone": "+254700000078",
+    "role": "member",
+    "joined_on": "2026-01-01",
+    "active": false
+   }
+  ],
+  "steps": [
+   {
+    "op": "promptOpen",
+    "id": "a",
+    "member": 1,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "a",
+    "payment": {
+     "id": "pay_held_a",
+     "status": "needs_review",
+     "receipt": "HLD0000001",
+     "flags": [
+      "late_success"
+     ]
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "a",
+    "payment": {
+     "id": "pay_held_a",
+     "status": "succeeded",
+     "receipt": "HLD0000001"
+    }
+   },
+   {
+    "op": "promptDismiss",
+    "request": "a",
+    "reason": "Member paid cash at the meeting"
+   },
+   {
+    "op": "promptDismiss",
+    "request": "a",
+    "reason": "again"
+   },
+   {
+    "op": "promptOpen",
+    "id": "b",
+    "member": 2,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "b",
+    "payment": {
+     "id": "pay_held_b",
+     "status": "needs_review",
+     "receipt": "HLD0000002",
+     "flags": [
+      "settled_by_query",
+      "callback_query_mismatch"
+     ]
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "c",
+    "member": 3,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "c",
+    "payment": {
+     "id": "pay_held_c",
+     "status": "needs_review"
+    }
+   },
+   {
+    "op": "promptDismiss",
+    "request": "c",
+    "reason": "No such payment on the statement"
+   },
+   {
+    "op": "promptOpen",
+    "id": "d",
+    "member": 4,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "d",
+    "payment": {
+     "id": "pay_held_d",
+     "status": "failed"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "d",
+    "payment": {
+     "id": "pay_held_d",
+     "status": "succeeded",
+     "receipt": "HLD0000004"
+    }
+   },
+   {
+    "op": "promptDismiss",
+    "request": "d",
+    "reason": "not held"
+   },
+   {
+    "op": "promptOpen",
+    "id": "e",
+    "member": 5,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "e",
+    "payment": {
+     "id": "pay_held_e",
+     "status": "timed_out"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "e",
+    "payment": {
+     "id": "pay_held_e",
+     "status": "timed_out"
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "e",
+    "payment": {
+     "id": "pay_held_e",
+     "status": "needs_review",
+     "receipt": "HLD0000005",
+     "flags": [
+      "late_success"
+     ]
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "f",
+    "member": 6,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "f",
+    "payment": {
+     "id": "pay_held_f",
+     "status": "cancelled"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "g",
+    "member": 1,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "g",
+    "payment": {
+     "id": "pay_held_g",
+     "status": "succeeded",
+     "receipt": "HLD0000007",
+     "amountKes": 999
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "h",
+    "member": 2,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "h",
+    "payment": {
+     "id": "pay_held_h",
+     "status": "succeeded",
+     "receipt": "HLD0000008",
+     "reference": "CONTRIB-999999"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "i",
+    "member": 3,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "i",
+    "payment": {
+     "id": "pay_held_i",
+     "status": "succeeded"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "j",
+    "member": 4,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "j",
+    "payment": {
+     "id": "pay_held_j",
+     "status": "succeeded",
+     "receipt": "ab"
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "k",
+    "member": 5,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "k",
+    "payment": {
+     "id": "pay_held_k",
+     "status": "succeeded",
+     "receipt": "HLD0000011",
+     "flags": [
+      "unverified_success"
+     ]
+    }
+   },
+   {
+    "op": "promptOpen",
+    "id": "l",
+    "member": 6,
+    "amount": "1000"
+   },
+   {
+    "op": "promptPay",
+    "request": "l",
+    "payment": {
+     "id": "pay_held_l",
+     "status": "pending",
+     "flags": [
+      "no_result_before_deadline"
+     ]
+    }
+   },
+   {
+    "op": "promptPay",
+    "request": "l",
+    "payment": {
+     "id": "pay_held_l",
+     "status": "strange_new_state"
+    }
+   }
+  ]
+ },
+ {
   "name": "ledger: 160 random contributions and voids",
   "now": "2026-12-01",
   "chama": {

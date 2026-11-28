@@ -34,8 +34,11 @@ use App\Models\Member;
 use App\Models\MgrSlot;
 use App\Models\MgrSwapRequest;
 use App\Models\MpesaTransaction;
+use App\Models\PaymentRequest;
+use App\Mpesa\Gateway\GatewayPayment;
 use App\Mpesa\MemberMatcher;
 use App\Mpesa\MpesaImportService;
+use App\Mpesa\PaymentRequestService;
 use App\Mpesa\StatementParser;
 use App\Rotation\RotationException;
 use App\Rotation\RotationService;
@@ -206,6 +209,9 @@ function demoRunScenario(array $sc): array
     $rotation = app(RotationService::class);
     $mpesa = app(MpesaImportService::class);
     $matcher = app(MemberMatcher::class);
+    $prompts = app(PaymentRequestService::class);
+    /** @var array<string, PaymentRequest> $requests */
+    $requests = [];
     /** @var array<string, Loan> $loanByLabel */
     $loanByLabel = [];
     $contributionAt = [];
@@ -293,6 +299,24 @@ function demoRunScenario(array $sc): array
 
                     return ['member' => $r->member === null ? null : (int) $r->member->member_no, 'method' => $r->method, 'note' => $r->note];
                 })(),
+                'promptOpen' => (function () use ($s, $prompts, $chama, $members, &$requests) {
+                    $pr = $prompts->open($chama, $members[$s['member']], Money::parse($s['amount']), $s['period'] ?? null);
+                    $requests[$s['id']] = $pr;
+
+                    return ['status' => $pr->status->value];
+                })(),
+                'promptPay' => (function () use ($s, $prompts, &$requests) {
+                    $pr = $requests[$s['request']]->fresh();
+                    $p = $s['payment'];
+                    $out = $prompts->apply($pr, new GatewayPayment(
+                        id: $p['id'], reference: $p['reference'] ?? (string) $pr->reference, amountKes: $p['amountKes'] ?? intdiv((int) $pr->amount_cents, 100),
+                        status: $p['status'], receipt: $p['receipt'] ?? null, phoneMasked: '2547****001', flags: $p['flags'] ?? [],
+                        updatedAt: $p['updatedAt'] ?? '2026-03-10T09:00:20.000Z',
+                    ));
+
+                    return ['kind' => $out->kind, 'reason' => $out->reason, 'splits' => $out->splits, 'status' => $pr->fresh()->status->value];
+                })(),
+                'promptDismiss' => ['status' => $prompts->dismiss($requests[$s['request']]->fresh(), $s['reason'])->status->value],
                 default => throw new RuntimeException("Unknown op {$s['op']}"),
             };
             $results[] = ['ok' => $result];
@@ -350,6 +374,9 @@ function demoRunScenario(array $sc): array
         ])->all(),
         'contributions' => Contribution::query()->where('chama_id', $chama->id)->orderBy('id')->get()->map(fn (Contribution $c) => [
             $noOf($c->member_id), $c->kind->value, $c->period, (int) $c->amount_cents, $c->voided_at !== null,
+        ])->all(),
+        'paymentRequests' => PaymentRequest::query()->where('chama_id', $chama->id)->orderBy('id')->get()->map(fn (PaymentRequest $r) => [
+            $noOf($r->member_id), (int) $r->amount_cents, $r->period, $r->status->value, $r->gateway_receipt, $r->review_reason,
         ])->all(),
     ];
 

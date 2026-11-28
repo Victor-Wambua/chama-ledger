@@ -4,6 +4,7 @@ import { buildSeed } from './seed.js';
 import { freezeEntries } from './domain/state.js';
 import { isDomainError } from './domain/errors.js';
 import { trialBalance } from './domain/ledger.js';
+import { ensurePromptState } from './domain/prompts.js';
 
 const KEY = 'chama-ledger-demo:v1';
 
@@ -25,7 +26,7 @@ export const store = {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
       if (saved?.state?.v === 1 && Array.isArray(saved.state.entries)) {
-        this.state = freezeEntries(saved.state);
+        this.state = ensurePromptState(freezeEntries(saved.state));
         this.actorId = saved.actorId ?? 2;
         return;
       }
@@ -34,7 +35,7 @@ export const store = {
   },
 
   async reset() {
-    this.state = await buildSeed(this.today);
+    this.state = ensurePromptState(await buildSeed(this.today));
     this.actorId = 2;
     this.save();
     this.emit();
@@ -65,7 +66,7 @@ export const store = {
       this.emit();
       return { ok: true, value };
     } catch (e) {
-      this.state = freezeEntries(snapshot);
+      this.state = ensurePromptState(freezeEntries(snapshot));
       if (isDomainError(e)) return { ok: false, error: e.message };
       throw e;
     }

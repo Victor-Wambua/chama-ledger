@@ -180,6 +180,99 @@ scenarios.push({
   ],
 });
 
+// Gateway-confirmed posting: a prompt is only booked when the gateway says succeeded, and only once,
+// whichever order the pasted statement line and the gateway's answer arrive in.
+const promptMembers = [
+  ...members(6),
+  { no: 7, name: 'No Phone', phone: null, role: 'member', joined_on: '2026-01-01', active: true },
+  { no: 8, name: 'Left Group', phone: '+254700000078', role: 'member', joined_on: '2026-01-01', active: false },
+];
+const lineFor = (receipt, amount, phone) => `receipt,date,amount,phone\n${receipt},2026-03-10 12:00:10,${amount},${phone}\n`;
+const succeeded = (id, receipt, extra = {}) => ({ id, status: 'succeeded', receipt, ...extra });
+
+scenarios.push({
+  name: 'prompts: gateway-confirmed posting is idempotent',
+  now: '2026-03-31',
+  chama: { cycle_started_on: '2026-01-01', contribution_cents: 100000, mgr_contribution_cents: 50000 },
+  members: promptMembers,
+  steps: [
+    { op: 'promptOpen', id: 'a', member: 4, amount: '2500' },
+    { op: 'promptPay', request: 'a', payment: { id: 'pay_idem_a', status: 'pending' } },
+    { op: 'promptPay', request: 'a', payment: succeeded('pay_idem_a', 'PRM0000001', { amountKes: 2500 }) },
+    { op: 'promptPay', request: 'a', payment: succeeded('pay_idem_a', 'PRM0000001') },
+    { op: 'import', csv: `receipt,date,amount,phone\nPRM0000001,2026-03-10 12:00:20,2500,0700000004\nPRM0000099,2026-03-11 08:00:00,1000,0700000005\n` },
+    { op: 'promptOpen', id: 'b', member: 5, amount: '1,000', period: '2026-02' },
+    { op: 'promptPay', request: 'b', payment: succeeded('pay_idem_b', 'prm0000002') },
+    { op: 'promptPay', request: 'b', payment: succeeded('pay_idem_b', 'PRM0000002') },
+    { op: 'promptOpen', id: 'c', member: 2, amount: '1000' },
+    { op: 'import', csv: lineFor('PRM0000003', 1000, '0700000002') },
+    { op: 'promptPay', request: 'c', payment: succeeded('pay_idem_c', 'PRM0000003') },
+    { op: 'promptPay', request: 'c', payment: succeeded('pay_idem_c', 'PRM0000003') },
+    { op: 'promptOpen', id: 'd', member: 3, amount: '1000' },
+    { op: 'import', csv: lineFor('PRM0000004', 1000, '0799999999') },
+    { op: 'promptPay', request: 'd', payment: succeeded('pay_idem_d', 'PRM0000004') },
+    { op: 'promptPay', request: 'd', payment: succeeded('pay_idem_d', 'PRM0000004') },
+    { op: 'promptOpen', id: 'e', member: 1, amount: '1000' },
+    { op: 'import', csv: lineFor('PRM0000005', 1000, '0700000006') },
+    { op: 'promptPay', request: 'e', payment: succeeded('pay_idem_e', 'PRM0000005') },
+    { op: 'promptPay', request: 'e', payment: succeeded('pay_idem_e', 'PRM0000005') },
+    { op: 'promptOpen', id: 'f', member: 6, amount: '1000' },
+    { op: 'promptPay', request: 'f', payment: succeeded('pay_idem_a', 'PRM0000006') },
+    { op: 'promptPay', request: 'f', payment: succeeded('pay_idem_f', 'PRM0000006', { updatedAt: '2026-03-10T22:30:00.000Z' }) },
+    { op: 'import', csv: lineFor('PRM0000006', 1000, '0700000006') },
+    { op: 'promptOpen', id: 'g', member: 1, amount: '10.50' },
+    { op: 'promptOpen', id: 'g', member: 1, amount: '0' },
+    { op: 'promptOpen', id: 'g', member: 1, amount: '150001' },
+    { op: 'promptOpen', id: 'g', member: 1, amount: '1000', period: '2026-13' },
+    { op: 'promptOpen', id: 'g', member: 7, amount: '1000' },
+    { op: 'promptOpen', id: 'g', member: 8, amount: '1000' },
+    { op: 'promptOpen', id: 'h', member: 1, amount: '150000' },
+  ],
+});
+
+// Everything that is not a plain success leaves the books alone.
+scenarios.push({
+  name: 'prompts: held, failed and timed-out payments never post',
+  now: '2026-03-31',
+  chama: { cycle_started_on: '2026-01-01', contribution_cents: 100000 },
+  members: promptMembers,
+  steps: [
+    { op: 'promptOpen', id: 'a', member: 1, amount: '1000' },
+    { op: 'promptPay', request: 'a', payment: { id: 'pay_held_a', status: 'needs_review', receipt: 'HLD0000001', flags: ['late_success'] } },
+    { op: 'promptPay', request: 'a', payment: succeeded('pay_held_a', 'HLD0000001') },
+    { op: 'promptDismiss', request: 'a', reason: 'Member paid cash at the meeting' },
+    { op: 'promptDismiss', request: 'a', reason: 'again' },
+    { op: 'promptOpen', id: 'b', member: 2, amount: '1000' },
+    { op: 'promptPay', request: 'b', payment: { id: 'pay_held_b', status: 'needs_review', receipt: 'HLD0000002', flags: ['settled_by_query', 'callback_query_mismatch'] } },
+    { op: 'promptOpen', id: 'c', member: 3, amount: '1000' },
+    { op: 'promptPay', request: 'c', payment: { id: 'pay_held_c', status: 'needs_review' } },
+    { op: 'promptDismiss', request: 'c', reason: 'No such payment on the statement' },
+    { op: 'promptOpen', id: 'd', member: 4, amount: '1000' },
+    { op: 'promptPay', request: 'd', payment: { id: 'pay_held_d', status: 'failed' } },
+    { op: 'promptPay', request: 'd', payment: succeeded('pay_held_d', 'HLD0000004') },
+    { op: 'promptDismiss', request: 'd', reason: 'not held' },
+    { op: 'promptOpen', id: 'e', member: 5, amount: '1000' },
+    { op: 'promptPay', request: 'e', payment: { id: 'pay_held_e', status: 'timed_out' } },
+    { op: 'promptPay', request: 'e', payment: { id: 'pay_held_e', status: 'timed_out' } },
+    { op: 'promptPay', request: 'e', payment: { id: 'pay_held_e', status: 'needs_review', receipt: 'HLD0000005', flags: ['late_success'] } },
+    { op: 'promptOpen', id: 'f', member: 6, amount: '1000' },
+    { op: 'promptPay', request: 'f', payment: { id: 'pay_held_f', status: 'cancelled' } },
+    { op: 'promptOpen', id: 'g', member: 1, amount: '1000' },
+    { op: 'promptPay', request: 'g', payment: succeeded('pay_held_g', 'HLD0000007', { amountKes: 999 }) },
+    { op: 'promptOpen', id: 'h', member: 2, amount: '1000' },
+    { op: 'promptPay', request: 'h', payment: succeeded('pay_held_h', 'HLD0000008', { reference: 'CONTRIB-999999' }) },
+    { op: 'promptOpen', id: 'i', member: 3, amount: '1000' },
+    { op: 'promptPay', request: 'i', payment: { id: 'pay_held_i', status: 'succeeded' } },
+    { op: 'promptOpen', id: 'j', member: 4, amount: '1000' },
+    { op: 'promptPay', request: 'j', payment: succeeded('pay_held_j', 'ab') },
+    { op: 'promptOpen', id: 'k', member: 5, amount: '1000' },
+    { op: 'promptPay', request: 'k', payment: succeeded('pay_held_k', 'HLD0000011', { flags: ['unverified_success'] }) },
+    { op: 'promptOpen', id: 'l', member: 6, amount: '1000' },
+    { op: 'promptPay', request: 'l', payment: { id: 'pay_held_l', status: 'pending', flags: ['no_result_before_deadline'] } },
+    { op: 'promptPay', request: 'l', payment: { id: 'pay_held_l', status: 'strange_new_state' } },
+  ],
+});
+
 // A larger randomised run: the same seeded generator on both sides is not needed because
 // the steps themselves are written out here, so PHP and JS run exactly the same inputs.
 {
